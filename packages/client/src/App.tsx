@@ -1,23 +1,22 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-import { Button } from './components/ui/button'
+import { useEffect, useState } from 'react';
+import './App.css';
+import { Button } from './components/ui/button';
 
 function App() {
-  const [message, setMessage] = useState()
-  
-  useEffect(() => {
-  fetch('/api/hello')
-  .then(res => res.json())
-  .then(data => setMessage(data.message))
-}, [])
-  
-  return (
-    <div className='p-4'>
-    <p className='font-bold'>{message}</p>
-    <Button variant={'default'}>Click Me</Button>
-    </div>
-  )
+   const [message, setMessage] = useState();
 
+   useEffect(() => {
+      fetch('/api/hello')
+         .then((res) => res.json())
+         .then((data) => setMessage(data.message));
+   }, []);
+
+   return (
+      <div className="p-4">
+         <p className="font-bold">{message}</p>
+         <Button variant={'default'}>Click Me</Button>
+      </div>
+   );
 }
 
-export default App
+export default App;
